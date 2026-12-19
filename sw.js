@@ -1,5 +1,5 @@
 // Offline copy of the page. The cached page is still encrypted, so the access code is still required.
-var CACHE='apetco_hb_'+'19adbd3ea0';
+var CACHE='apetco_hb_'+'50f3ba1b51';
 var PFX='apetco_hb_';
 var TMO=4500;
 var MARK='window.E'+'NC = {"v":';
@@ -36,7 +36,8 @@ self.addEventListener('fetch',function(e){
  var u=new URL(r.url);
  if(u.origin!==self.location.origin||OKP.indexOf(u.pathname)<0)return;
  var key=(u.pathname===SCOPE||u.pathname===PAGE)?PAGE:u.pathname;
- var net=fetch(r).then(function(res){
+ // page: always ask the server if there is a newer copy (no 10-minute browser cache)
+ var net=(key===PAGE?fetch(r.url,{cache:'no-cache',credentials:'same-origin'}):fetch(r)).then(function(res){
   var cp=res.clone();
   var up=caches.open(CACHE).then(function(c){return keep(c,key,cp);}).catch(function(){});
   try{e.waitUntil(up);}catch(x){}
